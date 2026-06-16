@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>時短Mac 教科書 〜マウスから手を離せ〜</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1d2127; --muted:#5b6675;
+    --line:#e6e9ee; --accent:#0a84ff; --accent-soft:#e8f1ff;
+    --warn:#ff9f0a; --warn-soft:#fff4e0; --ok:#34c759; --ok-soft:#e7f8ec;
+    --ph:#8a93a2; --ph-bg:#fafbfc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:0 20px 120px}
+  header.hero{
+    background:linear-gradient(135deg,#0a84ff,#5e5ce6);
+    color:#fff; padding:64px 24px 56px; text-align:center; margin-bottom:40px;
+  }
+  header.hero h1{font-size:34px; margin:0 0 12px; letter-spacing:.02em}
+  header.hero p{font-size:16px; opacity:.92; margin:0; max-width:620px; margin-inline:auto}
+  .hero .tag{display:inline-block; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.3);
+    padding:4px 14px; border-radius:999px; font-size:13px; margin-bottom:18px}
+  h2{font-size:24px; margin:48px 0 8px; padding-top:12px; border-top:2px solid var(--line)}
+  h2 .n{color:var(--accent); font-weight:800; margin-right:8px}
+  h3{font-size:17px; margin:24px 0 6px; color:var(--ink)}
+  p{margin:10px 0}
+  a{color:var(--accent); text-decoration:none}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 24px; margin:18px 0;
+    box-shadow:0 1px 2px rgba(20,30,50,.04)}
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:14.5px}
+  th,td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{background:#f1f4f8; font-weight:700; color:var(--muted)}
+  kbd{display:inline-block; background:#2b3038; color:#fff; border-radius:6px; padding:2px 8px;
+    font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace; box-shadow:0 1px 0 rgba(0,0,0,.3); white-space:nowrap}
+  .goal{background:var(--ok-soft); border-left:4px solid var(--ok); border-radius:8px; padding:12px 16px; margin:14px 0}
+  .quote{background:var(--accent-soft); border-left:4px solid var(--accent); border-radius:8px; padding:12px 16px; margin:14px 0; font-size:15px}
+  /* 画像プレースホルダー */
+  .ph{border:2px dashed #c6cdd8; background:var(--ph-bg); border-radius:12px; padding:18px 18px; margin:16px 0; color:var(--ph); font-size:13.5px}
+  .ph .ph-h{font-weight:700; color:#6b7585; display:flex; align-items:center; gap:8px; margin-bottom:4px}
+  .ph code{background:#eef1f5; color:#445; padding:1px 6px; border-radius:5px; font-size:12.5px}
+  /* チーム補足 */
+  .team{background:var(--warn-soft); border:1px solid #ffe3b0; border-radius:12px; padding:14px 18px; margin:16px 0; font-size:14px}
+  .team .ph-h{font-weight:700; color:#b3730a; margin-bottom:4px}
+  /* チートシート */
+  .cheat{background:#11151c; color:#e8edf4; border-radius:14px; padding:26px 28px; margin:18px 0; font-family:ui-monospace,Menlo,monospace}
+  .cheat h3{color:#fff; margin:0 0 14px; font-family:inherit; letter-spacing:.05em}
+  .cheat .row{display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px dashed #2c333d}
+  .cheat .row:last-child{border-bottom:none}
+  .cheat .k{color:#9fb3c8}
+  .cheat .v{color:#fff; font-weight:700}
+  /* program table highlight */
+  .prog td:first-child{font-weight:700; color:var(--accent); white-space:nowrap}
+  .toc{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 22px; margin:0 0 28px}
+  .toc a{display:inline-block; margin:4px 14px 4px 0; font-size:14px}
+  footer{text-align:center; color:var(--muted); font-size:13px; margin-top:60px}
+  .pill{display:inline-block;background:#eef1f5;border-radius:6px;padding:1px 8px;font-size:12px;color:#566}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="tag">社内オンボーディング教材</div>
+  <h1>時短Mac 教科書</h1>
+  <p>〜マウスから手を離せ〜<br>このガイドの目的は「アプリを入れること」じゃない。<b>操作を体に染み込ませて、無意識でできるようにすること。</b></p>
+</header>
+
+<div class="wrap">
+
+  <div class="quote">速い人は「考えてから速く動く」んじゃなく「考える前に手が動いてる」。そこまで持っていく。</div>
+
+  <nav class="toc">
+    <b>目次</b><br>
+    <a href="#how">📖 使い方</a>
+    <a href="#alfred">1. Alfred</a>
+    <a href="#snap">2. 画面分割</a>
+    <a href="#clipy">3. Clipy</a>
+    <a href="#key">4. キー激速</a>
+    <a href="#mouse">5. マウス最速</a>
+    <a href="#misc">6. 地味系</a>
+    <a href="#program">🔥 7日間プログラム</a>
+    <a href="#cheat">🖨 チートシート</a>
+    <a href="#trouble">困ったとき</a>
+  </nav>
+
+  <!-- 使い方 -->
+  <section id="how">
+  <h2><span class="n">📖</span>この教科書の使い方</h2>
+  <div class="card">
+    <ol>
+      <li><b>まず <code>setup.command</code> を実行</b>して環境を入れる（→ README）</li>
+      <li>この教科書を<b>上から順に1ツールずつ</b>、実際に手を動かしながら読む</li>
+      <li>最後の<a href="#program">7日間 習慣化プログラム</a>を回す</li>
+      <li><a href="#cheat">チートシート</a>を印刷してモニター横に貼る</li>
+    </ol>
+    <div class="goal">🎯 <b>ゴールの基準</b>：マウスに手を伸ばす回数が「導入前の半分」になったら合格。</div>
+    <div class="ph"><div class="ph-h">📸 画像プレースホルダー <code>images/00-cover.png</code></div>
+      Before/After：散らかったデスクトップ → 整然と2分割された画面 の対比スクショ</div>
+  </div>
+  </section>
+
+  <!-- Alfred -->
+  <section id="alfred">
+  <h2><span class="n">1</span>Alfred 〜アプリは"探さない"、"呼ぶ"〜</h2>
+  <div class="card">
+    <h3>何が変わる？</h3>
+    <p>アプリ起動・ファイル検索・計算・辞書を<b>キーボードだけ</b>で一瞬。Launchpadやアプリフォルダを目で探す時間がゼロになる。</p>
+    <h3>基本操作</h3>
+    <table>
+      <tr><th>やりたいこと</th><th>操作</th></tr>
+      <tr><td>Alfredを呼び出す</td><td><kbd>⌘</kbd> + <kbd>Space</kbd> <span class="pill">※自分の設定キーを確認</span></td></tr>
+      <tr><td>アプリを起動</td><td>呼び出して <kbd>chr</kbd> → Enter（Chromeが出る。頭文字数文字でOK）</td></tr>
+      <tr><td>ファイルを探す</td><td><kbd>'</kbd> + ファイル名</td></tr>
+      <tr><td>その場で計算</td><td><kbd>= 1980 * 1.1</kbd></td></tr>
+      <tr><td>Webで検索</td><td>キーワード入力 → Enter</td></tr>
+    </table>
+    <div class="ph"><div class="ph-h">📸 画像プレースホルダー <code>images/01-alfred-launch.png</code></div>
+      ⌘+Spaceで入力欄が出て "chr" と打つと Chrome が候補トップに出ている画面</div>
+    <div class="ph"><div class="ph-h">📸 画像プレースホルダー <code>images/01-alfred-calc.png</code></div>
+      = で計算している画面</div>
+    <h3>習慣化のコツ</h3>
+    <ul>
+      <li><b>Dockをクリックするのを自分に禁止する</b>。アプリは全部Alfred経由で開く</li>
+      <li>最初の3日は「遅くても」必ずAlfred。スピードは後からついてくる</li>
+      <li>⌘+Space → アプリ名の頭3文字 → Enter、これを口で唱えながらやる</li>
+    </ul>
+    <div class="team"><div class="ph-h">💬 チーム補足プレースホルダー</div>
+      ここにNaokiが「うちのチームでよく使うアプリの頭文字」を書く。例：sla=Slack, cha=Chatwork…</div>
+  </div>
+  </section>
+
+  <!-- BetterSnapTool -->
+  <section id="snap">
+  <h2><span class="n">2</span>BetterSnapTool 〜ウィンドウは"ドラッグしない"〜</h2>
+  <div class="card">
+    <h3>何が変わる？</h3>
+    <p>ウィンドウの端をマウスで掴んでサイズ調整…をやめる。<b>ショートカット一発で画面分割</b>。資料を見ながら入力、みたいな「2画面作業」が爆速になる。</p>
+    <h3>基本操作（このパッケージの設定）</h3>
+    <table>
+      <tr><th>ショートカット</th><th>動作</th></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>L</kbd></td><td>ウィンドウを<b>左半分</b>に</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>R</kbd></td><td>ウィンドウを<b>右半分</b>に</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>U</kbd></td><td>上／最大化 <span class="pill">※実機で確認して埋める</span></td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td><td>下／復元 <span class="pill">※実機で確認して埋める</span></td></tr>
+    </table>
+    <div class="ph"><div class="ph-h">📸 画像プレースホルダー <code>images/02-snap-split.png</code></div>
+      左にブラウザ(Ctrl+L)、右にエディタ(Ctrl+R)で画面が綺麗に2分割されているスクショ</div>
+    <h3>習慣化のコツ</h3>
+    <ul>
+      <li><b>「2つのウィンドウを並べたい」と思った瞬間に Ctrl+L / Ctrl+R</b>。マウスで掴もうとした手を止める</li>
+      <li>鉄板パターン：調べ物=ブラウザ左 / 作業=右。会議=資料左 / メモ右</li>
+    </ul>
+    <div class="team"><div class="ph-h">💬 チーム補足プレースホルダー</div>
+      Naokiが「うちの定番2画面レイアウト」を書く。例：左=スプレッドシート / 右=Chatwork</div>
+  </div>
+  </section>
+
+  <!-- Clipy -->
+  <section id="clipy">
+  <h2><span class="n">3</span>Clipy 〜コピーは"使い捨てない"〜</h2>
+  <div class="card">
+    <h3>何が変わる？</h3>
+    <p>通常のMacはコピーすると前の内容が消える。Clipyは<b>過去のコピー履歴を全部残す</b>。「さっきコピーしたやつ、もう一回貼りたい」が解決。定型文（スニペット）も呼び出せる。</p>
+    <h3>基本操作</h3>
+    <table>
+      <tr><th>やりたいこと</th><th>操作</th></tr>
+      <tr><td>コピー履歴を出す</td><td><kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> <span class="pill">※自分の設定キーを確認</span></td></tr>
+      <tr><td>履歴から貼る</td><td>出てきたメニューから選ぶ（数字キーでも選べる）</td></tr>
+      <tr><td>定型文を出す</td><td>スニペット用ホットキー（設定を確認）</td></tr>
+    </table>
+    <div class="ph"><div class="ph-h">📸 画像プレースホルダー <code>images/03-clipy-history.png</code></div>
+      ⌘+Shift+Vでコピー履歴のメニューがズラッと出ているスクショ</div>
+    <div class="ph"><div class="ph-h">📸 画像プレースホルダー <code>images/03-clipy-snippet.png</code></div>
+      スニペット（定型文）メニューを開いているスクショ</div>
+    <h3>習慣化のコツ</h3>
+    <ul>
+      <li>「あ、さっきのもう一回」と思ったら<b>手で打ち直さず ⌘+Shift+V</b></li>
+      <li>よく使う文章（メアド・住所・定型挨拶・署名）はスニペットに登録</li>
+    </ul>
+    <div class="team"><div class="ph-h">💬 チーム補足プレースホルダー</div>
+      Naokiが「全員スニペット登録しとけ」という定型文リストを書く。例：会社住所、請求の定型文…</div>
+  </div>
+  </section>
+
+  <!-- Keyboard -->
+  <section id="key">
+  <h2><span class="n">4</span>キーボード激速リピート 〜カーソルは"待たない"〜</h2>
+  <div class="card">
+    <h3>何が変わる？</h3>
+    <p>キー長押し時の<b>反応・連射速度が最速</b>（KeyRepeat=2）。文章修正・コード編集でカーソル移動やDeleteがサクサク。</p>
+    <h3>慣れのポイント</h3>
+    <ul>
+      <li>最初は「速すぎて行き過ぎる」と感じる。<b>3日で慣れる</b>。戻すな</li>
+      <li>矢印キーの長押し、Deleteの長押しが別物になる</li>
+    </ul>
+    <div class="ph"><div class="ph-h">📸 画像プレースホルダー <code>images/04-keyrepeat.png</code></div>
+      システム設定 &gt; キーボード のキーのリピート速度が最速になっているスクショ</div>
+  </div>
+  </section>
+
+  <!-- Mouse -->
+  <section id="mouse">
+  <h2><span class="n">5</span>マウス／トラックパッド最速 〜画面の端まで一振り〜</h2>
+  <div class="card">
+    <h3>何が変わる？</h3>
+    <p>ポインタ速度が<b>最速</b>。手首をちょっと動かすだけで画面の端から端まで届く。</p>
+    <h3>慣れのポイント</h3>
+    <ul>
+      <li>最初の半日は「ポインタが飛ぶ」と感じる。<b>大きく動かさず、小さく動かす</b>意識に</li>
+      <li>慣れると、もう普通の速度には戻れない</li>
+    </ul>
+    <div class="ph"><div class="ph-h">📸 画像プレースホルダー <code>images/05-mousespeed.png</code></div>
+      システム設定 &gt; マウス の軌跡の速さが最速のスクショ</div>
+  </div>
+  </section>
+
+  <!-- Misc -->
+  <section id="misc">
+  <h2><span class="n">6</span>その他の地味に効くやつ</h2>
+  <div class="card">
+    <table>
+      <tr><th>設定</th><th>何が嬉しい</th><th>操作</th></tr>
+      <tr><td>Dock自動非表示</td><td>画面が広く使える</td><td>画面下にカーソルを当てると出る</td></tr>
+      <tr><td>アニメーションオフ</td><td>動作が軽い・メモリ節約</td><td>自動適用済み（体感速い）</td></tr>
+      <tr><td>ホットコーナー右下＝クイックメモ</td><td>一瞬でメモ</td><td>右下角にカーソルを当てる</td></tr>
+      <tr><td>隠しファイル表示</td><td>開発で必要なファイルが見える</td><td>Finderで自動表示</td></tr>
+      <tr><td>スクショ保存先=書類</td><td>デスクトップが散らからない</td><td><kbd>⌘</kbd><kbd>⇧</kbd><kbd>4</kbd> → 書類へ</td></tr>
+      <tr><td>英数/かな（USのみ）</td><td>変換キーいらずで日本語切替</td><td>左⌘=英数 / 右⌘=かな</td></tr>
+    </table>
+    <div class="ph"><div class="ph-h">📸 画像プレースホルダー <code>images/06-hotcorner.png</code></div>
+      右下にカーソルを当ててクイックメモが出ているスクショ</div>
+  </div>
+  </section>
+
+  <!-- Program -->
+  <section id="program">
+  <h2><span class="n">🔥</span>7日間 習慣化プログラム</h2>
+  <div class="card">
+    <div class="quote">ルール：<b>期間中はマウスでアプリを開くの禁止・ウィンドウを手でドラッグするの禁止</b>。縛りプレイで体に入れる。</div>
+    <table class="prog">
+      <tr><th>日</th><th>テーマ</th><th>今日やること</th><th>合格ライン</th></tr>
+      <tr><td>Day 1</td><td>Alfred</td><td>アプリは全部 ⌘+Space で開く</td><td>Dockを一度もクリックしない</td></tr>
+      <tr><td>Day 2</td><td>画面分割</td><td>2画面作業を Ctrl+L / Ctrl+R で作る</td><td>手でウィンドウを掴まない</td></tr>
+      <tr><td>Day 3</td><td>Clipy</td><td>「もう一回貼る」は ⌘+Shift+V</td><td>打ち直しゼロ</td></tr>
+      <tr><td>Day 4</td><td>スニペット</td><td>定型文を3つ登録して使う</td><td>署名・挨拶を手打ちしない</td></tr>
+      <tr><td>Day 5</td><td>キー＆マウス速度</td><td>速さに体を合わせる</td><td>「速すぎ」と思わなくなる</td></tr>
+      <tr><td>Day 6</td><td>全部組み合わせ</td><td>1日の実作業で全部使う</td><td>マウス使用が体感半分</td></tr>
+      <tr><td>Day 7</td><td>自分の型を作る</td><td>よく使う操作を3つ決めて反復</td><td>考える前に手が動く</td></tr>
+    </table>
+    <div class="team"><div class="ph-h">💬 チーム補足プレースホルダー</div>
+      Naokiが「7日終わったらSlackで"できた"報告しろ」等の運用ルールを書く</div>
+  </div>
+  </section>
+
+  <!-- Cheat -->
+  <section id="cheat">
+  <h2><span class="n">🖨</span>チートシート（印刷推奨）</h2>
+  <div class="cheat">
+    <h3>時短Mac チートシート</h3>
+    <div class="row"><span class="k">Alfred 起動</span><span class="v">⌘ + Space</span></div>
+    <div class="row"><span class="k">画面 左半分</span><span class="v">Ctrl + L</span></div>
+    <div class="row"><span class="k">画面 右半分</span><span class="v">Ctrl + R</span></div>
+    <div class="row"><span class="k">画面 最大化</span><span class="v">Ctrl + U</span></div>
+    <div class="row"><span class="k">コピー履歴</span><span class="v">⌘ + Shift + V</span></div>
+    <div class="row"><span class="k">範囲スクショ</span><span class="v">⌘ + Shift + 4</span></div>
+    <div class="row"><span class="k">クイックメモ</span><span class="v">画面 右下にカーソル</span></div>
+    <div class="row"><span class="k">日本語/英数(US)</span><span class="v">左⌘=英数 / 右⌘=かな</span></div>
+  </div>
+  <div class="ph"><div class="ph-h">📸 画像プレースホルダー <code>images/07-cheatsheet.png</code></div>
+    上のチートシートをデザインした画像版（モニター横に貼れるサイズ）</div>
+  </section>
+
+  <!-- Trouble -->
+  <section id="trouble">
+  <h2><span class="n">🛠</span>困ったとき</h2>
+  <div class="card">
+    <table>
+      <tr><th>症状</th><th>対処</th></tr>
+      <tr><td>ショートカットが効かない</td><td>システム設定 &gt; プライバシーとセキュリティ &gt; アクセシビリティ で各アプリをON</td></tr>
+      <tr><td>Alfredが ⌘+Space で出ない</td><td>Spotlightと衝突。Alfred設定で起動キーを確認／変更</td></tr>
+      <tr><td>設定を元に戻したい</td><td>README の「元に戻したいとき」を参照</td></tr>
+      <tr><td>キー・マウスが速すぎてつらい</td><td>3日は我慢。どうしてもなら システム設定 で1段階だけ戻す</td></tr>
+    </table>
+    <div class="team"><div class="ph-h">💬 チーム補足プレースホルダー</div>
+      Naokiが「困ったら誰に聞くか（窓口）」を書く</div>
+  </div>
+  </section>
+
+  <footer>時短Mac 教科書 ／ Growing up 社内オンボーディング教材</footer>
+</div>
+</body>
+</html>
